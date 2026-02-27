@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "abstract-analyzer"
+version = "0.1.0"
+description = "CLI tool for analyzing SPSP conference abstracts for political leaning using LLMs"
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+    {name = "Aaron Ramirez", email = "aaron.ramirez@fire.org"}
+]
+keywords = ["llm", "social-psychology", "content-analysis", "openrouter"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "typer",
+    "pydantic",
+    "openai",
+    "pandas",
+    "openpyxl",
+    "rich",
+    "tenacity",
+    "python-dotenv",
+    "ftfy",
+]
+
+[project.scripts]
+abstract-analyzer = "abstract_analyzer.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/aaronr7734/Abstract-Analyzer"
+Repository = "https://github.com/aaronr7734/Abstract-Analyzer"
+
+[tool.setuptools.packages.find]
+where = ["src"]
